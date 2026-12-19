@@ -1,0 +1,60 @@
+schemaVersion: "2026.6.1"
+addedAt: "2026-12-19T07:38:46Z"
+updatedAt: "2026-12-19T07:38:46Z"
+version: "1.0.0"
+id: "autopie.json-lines-check"
+namespace: "autopie"
+name: "Check JSON Lines"
+commandSlug: ""
+summary: "Validate a UTF-8 JSON Lines file one record at a time and report the first invalid line without logging its contents."
+kind: "APP"
+tags: ["python", "jsonl", "validation"]
+runtime:
+  path: ""
+  type: "SHARE"
+  flags: ["--show-loading-screen-small"]
+  command: |-
+    #@PYTHON
+    import json
+    import os
+    from pathlib import Path
+
+    source = Path(os.environ.get("INPUT_FILE", ""))
+    if not source.is_file():
+        raise SystemExit("Share a readable file")
+
+    def reject_constant(_):
+        raise ValueError("Non-standard number")
+
+
+    count = 0
+    objects = 0
+    with source.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            try:
+                record = json.loads(line, parse_constant=reject_constant, parse_int=str)
+            except (ValueError, RecursionError):
+                raise SystemExit(f"Cannot parse JSON on line {line_number}") from None
+            count += 1
+            if isinstance(record, dict):
+                objects += 1
+    result = {"records": count, "objects": objects, "other_values": count - objects}
+
+    print(json.dumps(result, indent=2))
+    print("#@AUTOPIE " + json.dumps({"type": "output", "value": result}))
+install:
+  dependencies:
+    pkg: ["python"]
+  primaryPackage: "python"
+  extraPackages: []
+  installerVersion: 1
+  script: "install.sh"
+  sha256: "9234bd6206276715b742af872ced0c36b07e3c721112a45d199c43428a43203c"
+docs:
+  readme: "README.md"
+  changelog: "CHANGELOG.md"
+compatibility:
+  autopieMinVersion: null
+  autopieMaxVersion: null
+status: "stable"
+maintainers: ["JeffreyCN282"]
