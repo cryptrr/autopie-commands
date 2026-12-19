@@ -419,6 +419,21 @@
       "updatedAt": "2026-11-13T16:01:54Z",
       "version": "1.0.1"
     },
+    "autopie.json-lines-check": {
+      "addedAt": "2026-12-19T07:38:46Z",
+      "name": "Check JSON Lines",
+      "namespace": "autopie",
+      "status": "stable",
+      "summary": "Validate a UTF-8 JSON Lines file one record at a time and report the first invalid line without logging its contents.",
+      "tags": [
+        "python",
+        "jsonl",
+        "validation"
+      ],
+      "type": "SHARE",
+      "updatedAt": "2026-12-19T07:38:46Z",
+      "version": "1.0.0"
+    },
     "autopie.json-yaml-toml-converter-realtime": {
       "addedAt": "2026-11-23T06:48:09Z",
       "name": "JSON <> YAML <> TOML Converter",
@@ -750,6 +765,6 @@
       "version": "1.0.0"
     }
   },
-  "generatedAt": "2026-11-23T06:49:19Z",
+  "generatedAt": "2026-12-19T07:38:46Z",
   "schemaVersion": "2026.6.1"
 }
