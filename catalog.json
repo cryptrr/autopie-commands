@@ -232,6 +232,21 @@
       "updatedAt": "2026-07-14T11:24:14Z",
       "version": "1.0.0"
     },
+    "autopie.csv-shape": {
+      "addedAt": "2026-12-19T07:38:43Z",
+      "name": "Check CSV Structure",
+      "namespace": "autopie",
+      "status": "stable",
+      "summary": "Check a UTF-8 CSV for uneven records and duplicate or empty headings without printing cell values.",
+      "tags": [
+        "python",
+        "csv",
+        "validation"
+      ],
+      "type": "SHARE",
+      "updatedAt": "2026-12-19T07:38:43Z",
+      "version": "1.0.0"
+    },
     "autopie.cut-audio": {
       "addedAt": "2026-11-23T06:44:05Z",
       "name": "Cut Audio",
@@ -750,6 +765,6 @@
       "version": "1.0.0"
     }
   },
-  "generatedAt": "2026-11-23T06:49:19Z",
+  "generatedAt": "2026-12-19T07:38:43Z",
   "schemaVersion": "2026.6.1"
 }
