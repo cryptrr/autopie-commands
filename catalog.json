@@ -683,6 +683,21 @@
       "updatedAt": "2026-09-14T00:55:21Z",
       "version": "1.0.0"
     },
+    "autopie.subtitle-timing": {
+      "addedAt": "2026-12-19T07:38:50Z",
+      "name": "Inspect SRT Timing",
+      "namespace": "autopie",
+      "status": "stable",
+      "summary": "Read UTF-8 SubRip cues and report overlaps, nonpositive durations and out-of-order starts without changing the subtitles.",
+      "tags": [
+        "python",
+        "subtitles",
+        "srt"
+      ],
+      "type": "SHARE",
+      "updatedAt": "2026-12-19T07:38:50Z",
+      "version": "1.0.0"
+    },
     "autopie.virus-check-virustotal": {
       "addedAt": "2026-07-14T11:24:14Z",
       "name": "Virus Check (VirusTotal)",
@@ -750,6 +765,6 @@
       "version": "1.0.0"
     }
   },
-  "generatedAt": "2026-11-23T06:49:19Z",
+  "generatedAt": "2026-12-19T07:38:50Z",
   "schemaVersion": "2026.6.1"
 }
