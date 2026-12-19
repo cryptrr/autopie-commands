@@ -1,0 +1,71 @@
+schemaVersion: "2026.6.1"
+addedAt: "2026-12-19T07:38:43Z"
+updatedAt: "2026-12-19T07:38:43Z"
+version: "1.0.0"
+id: "autopie.csv-shape"
+namespace: "autopie"
+name: "Check CSV Structure"
+commandSlug: ""
+summary: "Check a UTF-8 CSV for uneven records and duplicate or empty headings without printing cell values."
+kind: "APP"
+tags: ["python", "csv", "validation"]
+runtime:
+  path: ""
+  type: "SHARE"
+  flags: ["--show-loading-screen-small"]
+  command: |-
+    #@PYTHON
+    import json
+    import os
+    from pathlib import Path
+
+    source = Path(os.environ.get("INPUT_FILE", ""))
+    if not source.is_file():
+        raise SystemExit("Share a readable file")
+
+    import csv
+
+    with source.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, strict=True)
+        header = next(rows, None)
+        if not header:
+            raise SystemExit("Expected a CSV header")
+        labels = [name.strip() for name in header]
+        named = [name for name in labels if name]
+        count = bad = 0
+        first_bad = None
+        for row in rows:
+            if not row:
+                continue
+            count += 1
+            if len(row) != len(header):
+                bad += 1
+                if first_bad is None:
+                    first_bad = rows.line_num
+    result = {
+        "columns": len(header),
+        "data_rows": count,
+        "blank_headings": len(labels) - len(named),
+        "repeated_headings": len(named) - len(set(named)),
+        "uneven_rows": bad,
+        "first_uneven_row_end_line": first_bad,
+    }
+
+    print(json.dumps(result, indent=2))
+    print("#@AUTOPIE " + json.dumps({"type": "output", "value": result}))
+install:
+  dependencies:
+    pkg: ["python"]
+  primaryPackage: "python"
+  extraPackages: []
+  installerVersion: 1
+  script: "install.sh"
+  sha256: "9234bd6206276715b742af872ced0c36b07e3c721112a45d199c43428a43203c"
+docs:
+  readme: "README.md"
+  changelog: "CHANGELOG.md"
+compatibility:
+  autopieMinVersion: null
+  autopieMaxVersion: null
+status: "stable"
+maintainers: ["JeffreyCN282"]
